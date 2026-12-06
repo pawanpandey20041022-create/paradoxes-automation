@@ -4,21 +4,32 @@ name: Paradoxes Daily Automation
 on:
   workflow_dispatch:
   schedule:
-    # 8:00 AM Nepal time
     - cron: "15 2 * * *"
-    # 4:00 PM Nepal time
     - cron: "15 10 * * *"
 
 permissions:
   contents: read
 
 jobs:
-  start:
+  research:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Start automation
-        run: |
-          echo "Paradoxes automation started"
-          echo "Date: $(date)"
-          echo "Preparing research and video production"
+      - name: Get repository files
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run topic research
+        run: python research.py
+
+      - name: Save research report
+        uses: actions/upload-artifact@v4
+        with:
+          name: paradoxes-research-${{ github.run_id }}
+          path: research/
+          if-no-files-found: warn
+          retention-days: 7
