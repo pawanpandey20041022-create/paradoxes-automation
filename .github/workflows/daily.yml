@@ -1,0 +1,24 @@
+
+name: Paradoxes Daily Automation
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 8:00 AM Nepal time
+    - cron: "15 2 * * *"
+    # 4:00 PM Nepal time
+    - cron: "15 10 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Start automation
+        run: |
+          echo "Paradoxes automation started"
+          echo "Date: $(date)"
+          echo "Preparing research and video production"
